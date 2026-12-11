@@ -1,0 +1,58 @@
+name: HabitTracker
+
+options:
+  bundleIdPrefix: com.startup
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: "YES"
+
+targets:
+  HabitTracker-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - Shared
+    settings:
+      base:
+        PRODUCT_NAME: HabitTracker
+        PRODUCT_BUNDLE_IDENTIFIER: com.startup.habittracker
+        INFOPLIST_KEY_CFBundleDisplayName: Habits
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+    scheme: {}
+
+  HabitTracker-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - Shared
+    settings:
+      base:
+        PRODUCT_NAME: HabitTracker
+        PRODUCT_BUNDLE_IDENTIFIER: com.startup.habittracker
+        INFOPLIST_KEY_CFBundleDisplayName: Habits
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+    scheme:
+      testTargets:
+        - HabitTrackerTests
+
+  # Logic-only tests: compiles Shared/Logic directly, no app host, no SwiftData.
+  HabitTrackerTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - Shared/Logic
+    settings:
+      base:
+        PRODUCT_NAME: HabitTrackerTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.startup.habittracker.tests

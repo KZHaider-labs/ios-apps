@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         # Add each new app folder name here.
-        app: [Starter]
+        app: [Starter, HabitTracker]
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
@@ -50,6 +50,19 @@ jobs:
             -destination 'generic/platform=macOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
+
+      - name: Run unit tests (Mac)
+        run: |
+          if [ -d Tests ]; then
+            xcodebuild test \
+              -project "${{ matrix.app }}.xcodeproj" \
+              -scheme "${{ matrix.app }}-macOS" \
+              -destination 'platform=macOS' \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO
+          else
+            echo "No Tests folder, skipping"
+          fi
 
       - name: Package iPhone app for Appetize
         run: |
