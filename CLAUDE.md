@@ -4,8 +4,10 @@ Small SwiftUI apps for iPhone and Mac, built by Claude (lead developer) with hel
 
 ## The constraint that shapes everything
 - The owner works on **Windows** with **no Mac, no iPhone and a budget of 0**.
-- Nothing can be compiled or run locally. **GitHub Actions (macOS runners) is our Xcode.**
-- The repo must stay **public**, so macOS build minutes are free.
+- Nothing can be compiled or run locally. **Cloud Macs are our Xcode**, and both run the same script, `scripts/ci-build.sh <AppName>`:
+  - **Codemagic** (`codemagic.yaml`): the free personal tier gives 500 macOS M2 minutes a month. Builds are started manually in the Codemagic UI to save minutes. This is the main route while GitHub Actions is locked.
+  - **GitHub Actions** (`.github/workflows/build.yml`): free for public repos. It was blocked by a GitHub account billing lock (Dec 2026, support request pending).
+- The repo must stay **public**.
 - iPhone apps are tried in the browser with **Appetize.io**, using the simulator build that CI uploads as an artifact.
 - Mac apps are compiled in CI to prove they build, but they can't be run until we get access to a Mac.
 - Because every check costs a CI round trip, write code that compiles the first time: simple, standard APIs, nothing clever.
@@ -29,8 +31,8 @@ apps/<AppName>/
 
 ## Adding a new app
 1. Copy `apps/Starter` to `apps/<AppName>` and rename every occurrence of `Starter`.
-2. Add `<AppName>` to the `matrix.app` list in `.github/workflows/build.yml`.
-3. Push, then check the Actions tab. The `<AppName>-iOS-simulator` artifact is what goes to Appetize.
+2. Add `<AppName>` to the `matrix.app` list in `.github/workflows/build.yml` and add a workflow for it in `codemagic.yaml`.
+3. Push, then start the build in Codemagic. The `<AppName>-iOS-simulator.zip` artifact is what goes to Appetize. Codemagic's own App Preview is for paid teams only.
 
 ## Code rules
 - One view per file, files under about 200 lines.
