@@ -1,0 +1,65 @@
+name: Build apps
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Add each new app folder name here.
+        app: [Starter]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build iPhone app (Simulator)
+        run: |
+          xcodebuild build \
+            -project "${{ matrix.app }}.xcodeproj" \
+            -scheme "${{ matrix.app }}-iOS" \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build Mac app
+        run: |
+          xcodebuild build \
+            -project "${{ matrix.app }}.xcodeproj" \
+            -scheme "${{ matrix.app }}-macOS" \
+            -configuration Debug \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package iPhone app for Appetize
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent \
+            "build/Build/Products/Debug-iphonesimulator/${{ matrix.app }}.app" \
+            "${{ matrix.app }}-iOS-simulator.zip"
+
+      - name: Upload iPhone simulator build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-iOS-simulator
+          path: apps/${{ matrix.app }}/${{ matrix.app }}-iOS-simulator.zip
+          retention-days: 14
