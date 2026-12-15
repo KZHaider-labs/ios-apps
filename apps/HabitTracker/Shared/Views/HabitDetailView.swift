@@ -23,7 +23,7 @@ struct HabitDetailView: View {
                     .padding(.vertical, 4)
             } header: {
                 HStack {
-                    Text("Last \(weeks) Weeks")
+                    Text("History")
                     Spacer()
                     Text(rangeText(days))
                 }

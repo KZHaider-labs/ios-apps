@@ -11,7 +11,8 @@ struct DayCell: View {
 
     var body: some View {
         Button(action: action) {
-            Text(String(dayNumber))
+            // Formatted so each region gets its own digits (e.g. Arabic-Indic numerals).
+            Text(dayNumber, format: .number)
                 .font(.callout)
                 .monospacedDigit()
                 .fontWeight(weight)
@@ -32,7 +33,7 @@ struct DayCell: View {
         }
         .buttonStyle(.plain)
         .disabled(isFuture)
-        .accessibilityValue(isDone ? "Done" : "Not done")
+        .accessibilityValue(isDone ? Text("Done") : Text("Not done"))
         .accessibilityHidden(isFuture)
     }
 

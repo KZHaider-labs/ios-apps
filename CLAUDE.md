@@ -34,6 +34,16 @@ apps/<AppName>/
 2. Add `<AppName>` to the `matrix.app` list in `.github/workflows/build.yml` and add a workflow for it in `codemagic.yaml`.
 3. Push, then start the build in Codemagic. The `<AppName>-iOS-simulator.zip` artifact is what goes to Appetize. Codemagic's own App Preview is for paid teams only.
 
+## Global audience (every app)
+- **Ten launch languages:** en, es, pt-BR, fr, de, ja, ko, ar, tr, id.
+- **One source of truth:** translations live in `apps/<AppName>/l10n/strings.py`. Run `python scripts/gen_strings.py <AppName>` to write `Shared/Resources/<lang>.lproj/Localizable.strings` and `.stringsdict` (plurals). Never edit the generated files by hand.
+- **Text the user sees must go through localization:** use a `Text`, `Label` or `Button` string literal (a LocalizedStringKey), `String(localized:)` for values built in code, and `Text(...)` for accessibility values. Never pass a plain `String` variable to `Text` for UI copy. For ternaries, write `cond ? Text("A") : Text("B")` or give the result an explicit `LocalizedStringKey` type.
+- **Counts:** use plural keys like `"\(n) days"` with a plural entry. Arabic needs zero/one/two/few/many/other.
+- **Numbers and dates:** always use `.formatted()` or `format:`, never `String(number)`, so each region gets its own digits and date order.
+- **Right-to-left:** use leading/trailing, never left/right. SwiftUI mirrors the layout for Arabic.
+- **Privacy:** no accounts, no tracking, no network unless the app truly needs it.
+- **Business model:** free download plus a one-time Pro unlock (optional yearly price). No ads.
+
 ## Code rules
 - One view per file, files under about 200 lines.
 - Platform differences go behind `#if os(iOS)` / `#if os(macOS)`. Keep them rare and small.

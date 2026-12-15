@@ -32,7 +32,7 @@ struct CheckButton: View {
         .buttonStyle(.borderless)
         .checkHaptic(isDone)
         .accessibilityLabel("Mark \(habit.name) done")
-        .accessibilityValue(isDone ? "Done today" : "Not done today")
+        .accessibilityValue(isDone ? Text("Done today") : Text("Not done today"))
         .accessibilityAddTraits(isDone ? .isSelected : [])
     }
 }

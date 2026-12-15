@@ -9,7 +9,8 @@ struct StreakLabel: View {
             HStack(spacing: 4) {
                 Image(systemName: "flame.fill")
                     .foregroundStyle(.orange)
-                Text(streak == 1 ? "1 day" : "\(streak) days")
+                // Plural forms per language live in Localizable.stringsdict ("%lld days").
+                Text("\(streak) days")
                     .contentTransition(.numericText())
             }
             .font(.subheadline)

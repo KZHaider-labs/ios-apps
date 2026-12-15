@@ -28,6 +28,10 @@ struct HabitEditorView: View {
         name.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    private var saveTitle: LocalizedStringKey {
+        isEditing ? "Save" : "Add"
+    }
+
     private var color: Color {
         (HabitColor(rawValue: colorName) ?? .blue).color
     }
@@ -61,7 +65,7 @@ struct HabitEditorView: View {
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle(isEditing ? "Edit Habit" : "New Habit")
+            .navigationTitle(isEditing ? Text("Edit Habit") : Text("New Habit"))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -70,7 +74,7 @@ struct HabitEditorView: View {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isEditing ? "Save" : "Add", action: save)
+                    Button(saveTitle, action: save)
                         .disabled(trimmedName.isEmpty)
                 }
             }

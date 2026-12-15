@@ -3,7 +3,7 @@ import SwiftUI
 /// One big number with a caption, used for current streak, best streak and total.
 struct StatTileView: View {
     let value: Int
-    let title: String
+    let title: LocalizedStringKey
     var showsFlame = false
 
     var body: some View {

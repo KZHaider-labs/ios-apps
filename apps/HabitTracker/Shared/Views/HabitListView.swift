@@ -46,7 +46,9 @@ struct HabitListView: View {
                                     toggleToday(habit)
                                 } label: {
                                     Label(
-                                        habit.isDone(on: today) ? "Undo Today" : "Mark Done",
+                                        habit.isDone(on: today)
+                                            ? LocalizedStringKey("Undo Today")
+                                            : LocalizedStringKey("Mark Done"),
                                         systemImage: "checkmark.circle"
                                     )
                                 }
@@ -106,10 +108,11 @@ struct HabitListView: View {
     private var headerText: String {
         let date = today.formatted(.dateTime.weekday(.wide).month(.abbreviated).day())
         let done = habits.filter { $0.isDone(on: today) }.count
-        if done == habits.count {
-            return "\(date) · All done today"
+        let total = habits.count
+        if done == total {
+            return String(localized: "\(date) · All done today")
         }
-        return "\(date) · \(done) of \(habits.count) done"
+        return String(localized: "\(date) · \(done) of \(total) done")
     }
 
     private var isConfirmingDelete: Binding<Bool> {
