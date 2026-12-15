@@ -3,7 +3,7 @@ import SwiftUI
 struct ColorPaletteView: View {
     @Binding var selection: String
 
-    private let columns = [GridItem(.adaptive(minimum: 44), spacing: 8)]
+    private let columns = Array(repeating: GridItem(.flexible(minimum: 44), spacing: 8), count: 5)
 
     var body: some View {
         LazyVGrid(columns: columns, spacing: 8) {

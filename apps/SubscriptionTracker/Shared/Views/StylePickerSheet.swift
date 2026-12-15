@@ -36,7 +36,7 @@ struct StylePickerSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.fraction(0.62), .large])
         .presentationDragIndicator(.visible)
         #if os(macOS)
         .frame(minWidth: 420, minHeight: 460)
