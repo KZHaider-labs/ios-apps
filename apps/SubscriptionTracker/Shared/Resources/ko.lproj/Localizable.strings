@@ -53,6 +53,7 @@
 "Add" = "추가";
 "Active" = "활성";
 "Turn this off after you cancel with the provider. It moves to Cancelled and leaves the totals." = "제공업체에서 해지한 후 끄세요. 해지됨으로 이동하고 합계에서 제외됩니다.";
+"Icon and Color" = "아이콘 및 색상";
 "Edit Subscription" = "구독 편집";
 "New Subscription" = "새 구독";
 "Currency" = "통화";

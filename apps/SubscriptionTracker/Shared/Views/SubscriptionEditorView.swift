@@ -111,13 +111,7 @@ struct SubscriptionEditorView: View {
                     today: today
                 )
 
-                Section("Icon") {
-                    IconPickerView(selection: $iconName, color: color)
-                }
-
-                Section("Color") {
-                    ColorPaletteView(selection: $colorName)
-                }
+                EditorStyleSection(iconName: $iconName, colorName: $colorName, color: color)
 
                 if onDelete != nil {
                     Section {

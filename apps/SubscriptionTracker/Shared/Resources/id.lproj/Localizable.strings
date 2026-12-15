@@ -53,6 +53,7 @@
 "Add" = "Tambah";
 "Active" = "Aktif";
 "Turn this off after you cancel with the provider. It moves to Cancelled and leaves the totals." = "Matikan setelah kamu membatalkan di penyedia. Langganan pindah ke Dibatalkan dan tidak dihitung di total.";
+"Icon and Color" = "Ikon dan warna";
 "Edit Subscription" = "Edit langganan";
 "New Subscription" = "Langganan baru";
 "Currency" = "Mata uang";

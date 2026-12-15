@@ -53,6 +53,7 @@
 "Add" = "Hinzufügen";
 "Active" = "Aktiv";
 "Turn this off after you cancel with the provider. It moves to Cancelled and leaves the totals." = "Schalte das aus, wenn du beim Anbieter gekündigt hast. Es wandert zu „Gekündigt“ und zählt nicht mehr zu den Summen.";
+"Icon and Color" = "Symbol und Farbe";
 "Edit Subscription" = "Abo bearbeiten";
 "New Subscription" = "Neues Abo";
 "Currency" = "Währung";

@@ -53,6 +53,7 @@
 "Add" = "Add";
 "Active" = "Active";
 "Turn this off after you cancel with the provider. It moves to Cancelled and leaves the totals." = "Turn this off after you cancel with the provider. It moves to Cancelled and leaves the totals.";
+"Icon and Color" = "Icon and Color";
 "Edit Subscription" = "Edit Subscription";
 "New Subscription" = "New Subscription";
 "Currency" = "Currency";

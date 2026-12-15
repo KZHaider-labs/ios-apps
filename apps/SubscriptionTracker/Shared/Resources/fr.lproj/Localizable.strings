@@ -53,6 +53,7 @@
 "Add" = "Ajouter";
 "Active" = "Actif";
 "Turn this off after you cancel with the provider. It moves to Cancelled and leaves the totals." = "Désactivez-le après avoir résilié auprès du fournisseur. Il passe dans Résiliés et sort des totaux.";
+"Icon and Color" = "Icône et couleur";
 "Edit Subscription" = "Modifier l’abonnement";
 "New Subscription" = "Nouvel abonnement";
 "Currency" = "Devise";

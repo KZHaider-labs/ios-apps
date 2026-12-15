@@ -34,20 +34,22 @@ struct TotalsCardView: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// Month on the leading edge, year on the trailing edge, one row per currency.
     private var grid: some View {
-        Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 4) {
-            GridRow {
+        VStack(spacing: 4) {
+            HStack {
                 Text("Per month")
+                Spacer(minLength: 16)
                 Text("Per year")
-                    .gridColumnAlignment(.trailing)
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
 
             ForEach(monthly) { total in
-                GridRow {
+                HStack(alignment: .firstTextBaseline) {
                     Text(verbatim: Money.format(total.amount, code: total.currencyCode))
                         .font(.title3.weight(.semibold))
+                    Spacer(minLength: 16)
                     Text(verbatim: yearlyText(total.currencyCode))
                         .foregroundStyle(.secondary)
                 }

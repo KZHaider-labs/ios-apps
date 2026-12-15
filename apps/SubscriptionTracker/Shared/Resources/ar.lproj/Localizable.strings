@@ -53,6 +53,7 @@
 "Add" = "إضافة";
 "Active" = "نشط";
 "Turn this off after you cancel with the provider. It moves to Cancelled and leaves the totals." = "أوقف هذا بعد الإلغاء لدى مزوّد الخدمة. سينتقل إلى الملغاة ويُستبعد من الإجماليات.";
+"Icon and Color" = "الأيقونة واللون";
 "Edit Subscription" = "تعديل الاشتراك";
 "New Subscription" = "اشتراك جديد";
 "Currency" = "العملة";
