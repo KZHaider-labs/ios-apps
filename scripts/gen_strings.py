@@ -45,6 +45,13 @@ def validate(langs, strings, plurals) -> list[str]:
             elif placeholders(text) != expected:
                 errors.append(f"[{lang}] placeholders differ in {key!r}: {text!r}")
     for key, per_lang in plurals.items():
+        # The .stringsdict format key is "%#@value@" with one lld value, so nothing else fits.
+        if placeholders(key) != Counter({"lld": 1}):
+            errors.append(f"plural key {key!r} must contain exactly one %lld and no other placeholder")
+        for lang, forms in per_lang.items():
+            for category, text in forms.items():
+                if placeholders(text) - Counter({"lld": 1}):
+                    errors.append(f"[{lang}] plural {key!r}/{category} has extra placeholders: {text!r}")
         for lang in langs:
             forms = per_lang.get(lang)
             if not forms or "other" not in forms:

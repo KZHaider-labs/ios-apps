@@ -20,6 +20,15 @@ workflows:
     artifacts:
       - apps/HabitTracker/HabitTracker-iOS-simulator.zip
 
+  subscriptiontracker:
+    name: SubscriptionTracker (iPhone + Mac + tests)
+    <<: *mac
+    scripts:
+      - name: Build, test and package SubscriptionTracker
+        script: bash scripts/ci-build.sh SubscriptionTracker
+    artifacts:
+      - apps/SubscriptionTracker/SubscriptionTracker-iOS-simulator.zip
+
   starter:
     name: Starter (pipeline check)
     <<: *mac

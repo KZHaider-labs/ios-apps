@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld charges so far</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>%lld دفعات حتى الآن</string>
+			<key>many</key>
+			<string>%lld دفعة حتى الآن</string>
+			<key>one</key>
+			<string>دفعة واحدة حتى الآن</string>
+			<key>other</key>
+			<string>%lld دفعة حتى الآن</string>
+			<key>two</key>
+			<string>دفعتان حتى الآن</string>
+			<key>zero</key>
+			<string>%lld دفعة حتى الآن</string>
+		</dict>
+	</dict>
+	<key>%lld months</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>%lld أشهر</string>
+			<key>many</key>
+			<string>%lld شهرًا</string>
+			<key>one</key>
+			<string>شهر</string>
+			<key>other</key>
+			<string>%lld شهر</string>
+			<key>two</key>
+			<string>شهران</string>
+			<key>zero</key>
+			<string>%lld شهر</string>
+		</dict>
+	</dict>
+	<key>%lld weeks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>%lld أسابيع</string>
+			<key>many</key>
+			<string>%lld أسبوعًا</string>
+			<key>one</key>
+			<string>أسبوع</string>
+			<key>other</key>
+			<string>%lld أسبوع</string>
+			<key>two</key>
+			<string>أسبوعان</string>
+			<key>zero</key>
+			<string>%lld أسبوع</string>
+		</dict>
+	</dict>
+	<key>%lld years</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>%lld سنوات</string>
+			<key>many</key>
+			<string>%lld سنة</string>
+			<key>one</key>
+			<string>سنة</string>
+			<key>other</key>
+			<string>%lld سنة</string>
+			<key>two</key>
+			<string>سنتان</string>
+			<key>zero</key>
+			<string>%lld سنة</string>
+		</dict>
+	</dict>
+	<key>Every %lld months</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>كل %lld أشهر</string>
+			<key>many</key>
+			<string>كل %lld شهرًا</string>
+			<key>one</key>
+			<string>كل شهر</string>
+			<key>other</key>
+			<string>كل %lld شهر</string>
+			<key>two</key>
+			<string>كل شهرين</string>
+			<key>zero</key>
+			<string>كل %lld شهر</string>
+		</dict>
+	</dict>
+	<key>Every %lld weeks</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>كل %lld أسابيع</string>
+			<key>many</key>
+			<string>كل %lld أسبوعًا</string>
+			<key>one</key>
+			<string>كل أسبوع</string>
+			<key>other</key>
+			<string>كل %lld أسبوع</string>
+			<key>two</key>
+			<string>كل أسبوعين</string>
+			<key>zero</key>
+			<string>كل %lld أسبوع</string>
+		</dict>
+	</dict>
+	<key>Every %lld years</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>كل %lld سنوات</string>
+			<key>many</key>
+			<string>كل %lld سنة</string>
+			<key>one</key>
+			<string>كل سنة</string>
+			<key>other</key>
+			<string>كل %lld سنة</string>
+			<key>two</key>
+			<string>كل سنتين</string>
+			<key>zero</key>
+			<string>كل %lld سنة</string>
+		</dict>
+	</dict>
+	<key>In %lld days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>خلال %lld أيام</string>
+			<key>many</key>
+			<string>خلال %lld يومًا</string>
+			<key>one</key>
+			<string>خلال يوم واحد</string>
+			<key>other</key>
+			<string>خلال %lld يوم</string>
+			<key>two</key>
+			<string>خلال يومين</string>
+			<key>zero</key>
+			<string>خلال %lld يوم</string>
+		</dict>
+	</dict>
+	<key>Renews in %lld days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>يتجدد خلال %lld أيام</string>
+			<key>many</key>
+			<string>يتجدد خلال %lld يومًا</string>
+			<key>one</key>
+			<string>يتجدد خلال يوم واحد</string>
+			<key>other</key>
+			<string>يتجدد خلال %lld يوم</string>
+			<key>two</key>
+			<string>يتجدد خلال يومين</string>
+			<key>zero</key>
+			<string>يتجدد خلال %lld يوم</string>
+		</dict>
+	</dict>
+	<key>Trial ends in %lld days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>تنتهي التجربة خلال %lld أيام</string>
+			<key>many</key>
+			<string>تنتهي التجربة خلال %lld يومًا</string>
+			<key>one</key>
+			<string>تنتهي التجربة خلال يوم واحد</string>
+			<key>other</key>
+			<string>تنتهي التجربة خلال %lld يوم</string>
+			<key>two</key>
+			<string>تنتهي التجربة خلال يومين</string>
+			<key>zero</key>
+			<string>تنتهي التجربة خلال %lld يوم</string>
+		</dict>
+	</dict>
+</dict>
+</plist>
