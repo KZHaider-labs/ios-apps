@@ -32,7 +32,7 @@ struct SubscriptionDetailView: View {
             } header: {
                 Text("Cost")
             } footer: {
-                Text("\(paidCount) charges so far") + Text(verbatim: " ") + Text("Estimated from the first payment date.")
+                Text("\(paidCount) charges so far") + Text(verbatim: "\n") + Text("Estimated from the first payment date.")
             }
 
             if !upcoming.isEmpty {

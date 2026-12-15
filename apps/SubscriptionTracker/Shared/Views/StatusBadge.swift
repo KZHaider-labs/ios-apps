@@ -5,11 +5,11 @@ struct StatusBadge: View {
     let isTrial: Bool
 
     var body: some View {
-        Label {
-            isTrial ? Text("Free Trial") : Text("Cancelled")
-        } icon: {
+        HStack(spacing: 4) {
             Image(systemName: isTrial ? "gift.fill" : "xmark.circle.fill")
                 .foregroundStyle(isTrial ? Color.purple : Color.gray)
+                .accessibilityHidden(true)
+            isTrial ? Text("Free Trial") : Text("Cancelled")
         }
         .font(.caption.weight(.semibold))
         .padding(.horizontal, 10)
