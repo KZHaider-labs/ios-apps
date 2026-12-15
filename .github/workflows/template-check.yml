@@ -1,0 +1,26 @@
+name: Template check
+
+# Proves apps/_Template still produces an app that builds and passes its tests.
+# Runs only when the template or the scripts it depends on change.
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/_Template/**
+      - scripts/new_app.py
+      - scripts/gen_strings.py
+      - scripts/ci-build.sh
+      - .github/workflows/template-check.yml
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate an app from the template
+        run: python3 scripts/new_app.py TemplateCheck "Template" --ci
+
+      - name: Build, test and package
+        run: bash scripts/ci-build.sh TemplateCheck

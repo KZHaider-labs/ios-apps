@@ -31,9 +31,17 @@ apps/<AppName>/
 ```
 
 ## Adding a new app
-1. Copy `apps/Starter` to `apps/<AppName>` and rename every occurrence of `Starter`.
-2. Add `<AppName>` to the `matrix.app` list in `.github/workflows/build.yml` and add a workflow for it in `codemagic.yaml`.
-3. Push, then start the build in Codemagic. The `<AppName>-iOS-simulator.zip` artifact is what goes to Appetize. Codemagic's own App Preview is for paid teams only.
+1. Run `python scripts/new_app.py <AppName> "<Home-screen name>"`. It copies `apps/_Template`, renames everything, generates translations, and registers the app in `build.yml` and `codemagic.yaml`.
+2. The template is a complete, working app: split view, list, detail, editor with the icon-and-color panel, a safe delete flow, a midnight "today" refresh, DayKey with tests, 10 languages, and a placeholder icon. Rename `Item`/`ItemDraft`, put the app's rules in `Shared/Logic` with tests, add strings, and replace the icon (`scripts/iconkit.py` + an app icon script).
+3. Push, and GitHub Actions builds it. The `<AppName>-iOS-simulator.zip` artifact goes to Appetize. Codemagic's own App Preview is for paid teams only.
+4. Improvements that every app should get go into `apps/_Template` too. The **Template check** workflow builds a fresh app from it whenever it changes.
+
+## Hard-won UI lessons (all apps)
+- Don't attach `.popover` to a view inside a Form/List row. On iPhone it never appears. Present sheets and popovers from the Form or a container.
+- Optional settings (icon, color) go in a half-height sheet (`presentationDetents`), not inline grids that make the form scroll.
+- Rows with long trailing text: use `ViewThatFits` to drop the trailing text under the main text instead of squeezing it.
+- Two sentences in one footer: join them with `Text(verbatim: "\n")`, not with punctuation (that differs by language).
+- Appetize: the free tier gives 3-minute sessions, each a fresh device (data is wiped). Scroll with click-and-drag, not the mouse wheel.
 
 ## Global audience (every app)
 - **Ten launch languages:** en, es, pt-BR, fr, de, ja, ko, ar, tr, id.
