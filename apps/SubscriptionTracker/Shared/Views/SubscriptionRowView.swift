@@ -20,16 +20,27 @@ struct SubscriptionRowView: View {
                     RenewalLabel(charge: charge, today: today)
                 }
             } else {
-                HStack(alignment: .top, spacing: 12) {
-                    tile
-                    VStack(alignment: .leading, spacing: 2) {
-                        name
-                        priceLine
+                // Side by side when name, price and date fit on one line each;
+                // otherwise the date moves under the price instead of squeezing it.
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: 12) {
+                        tile
+                        VStack(alignment: .leading, spacing: 2) {
+                            name
+                            priceLine
+                        }
+                        Spacer(minLength: 8)
+                        RenewalLabel(charge: charge, today: today)
                     }
-                    .layoutPriority(1)
-                    Spacer(minLength: 8)
-                    RenewalLabel(charge: charge, today: today)
-                        .fixedSize()
+                    HStack(alignment: .top, spacing: 12) {
+                        tile
+                        VStack(alignment: .leading, spacing: 3) {
+                            name
+                            priceLine
+                            RenewalLabel(charge: charge, today: today)
+                        }
+                        Spacer(minLength: 0)
+                    }
                 }
             }
         }
