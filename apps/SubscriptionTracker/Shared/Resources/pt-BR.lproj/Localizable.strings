@@ -54,6 +54,7 @@
 "Active" = "Ativa";
 "Turn this off after you cancel with the provider. It moves to Cancelled and leaves the totals." = "Desative depois de cancelar com o fornecedor. Ela vai para Canceladas e sai dos totais.";
 "Icon and Color" = "Ícone e cor";
+"Done" = "OK";
 "Edit Subscription" = "Editar assinatura";
 "New Subscription" = "Nova assinatura";
 "Currency" = "Moeda";

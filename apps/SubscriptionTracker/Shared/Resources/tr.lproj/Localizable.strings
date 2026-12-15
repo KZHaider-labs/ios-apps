@@ -54,6 +54,7 @@
 "Active" = "Etkin";
 "Turn this off after you cancel with the provider. It moves to Cancelled and leaves the totals." = "Sağlayıcıdan iptal ettikten sonra bunu kapat. İptal edilenlere taşınır ve toplamlardan çıkar.";
 "Icon and Color" = "Simge ve renk";
+"Done" = "Bitti";
 "Edit Subscription" = "Aboneliği düzenle";
 "New Subscription" = "Yeni abonelik";
 "Currency" = "Para birimi";

@@ -128,6 +128,7 @@ STRINGS = {
         "Matikan setelah kamu membatalkan di penyedia. Langganan pindah ke Dibatalkan dan tidak dihitung di total.",
     ),
     "Icon and Color": t("Icono y color", "Ícone e cor", "Icône et couleur", "Symbol und Farbe", "アイコンとカラー", "아이콘 및 색상", "الأيقونة واللون", "Simge ve renk", "Ikon dan warna"),
+    "Done": t("Listo", "OK", "OK", "Fertig", "完了", "완료", "تم", "Bitti", "Selesai"),
     "Edit Subscription": t("Editar suscripción", "Editar assinatura", "Modifier l’abonnement", "Abo bearbeiten", "サブスクを編集", "구독 편집", "تعديل الاشتراك", "Aboneliği düzenle", "Edit langganan"),
     "New Subscription": t("Nueva suscripción", "Nova assinatura", "Nouvel abonnement", "Neues Abo", "新しいサブスク", "새 구독", "اشتراك جديد", "Yeni abonelik", "Langganan baru"),
     "Currency": t("Moneda", "Moeda", "Devise", "Währung", "通貨", "통화", "العملة", "Para birimi", "Mata uang"),

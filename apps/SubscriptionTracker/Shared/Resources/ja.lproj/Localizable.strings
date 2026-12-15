@@ -54,6 +54,7 @@
 "Active" = "有効";
 "Turn this off after you cancel with the provider. It moves to Cancelled and leaves the totals." = "提供元で解約したらオフにしてください。解約済みに移動し、合計から外れます。";
 "Icon and Color" = "アイコンとカラー";
+"Done" = "完了";
 "Edit Subscription" = "サブスクを編集";
 "New Subscription" = "新しいサブスク";
 "Currency" = "通貨";

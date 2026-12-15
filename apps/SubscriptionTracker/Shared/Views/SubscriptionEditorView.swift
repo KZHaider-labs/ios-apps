@@ -21,6 +21,7 @@ struct SubscriptionEditorView: View {
     @State private var iconName: String
     @State private var colorName: String
     @State private var isConfirmingDelete = false
+    @State private var isPickingStyle = false
     @FocusState private var isNameFocused: Bool
 
     init(
@@ -89,7 +90,7 @@ struct SubscriptionEditorView: View {
             Form {
                 Section {
                     HStack(spacing: 12) {
-                        StyleButton(iconName: $iconName, colorName: $colorName, color: color)
+                        StyleTileButton(symbol: iconName, color: color) { isPickingStyle = true }
                         TextField("Name", text: $name)
                             .focused($isNameFocused)
                             #if os(iOS)
@@ -111,6 +112,10 @@ struct SubscriptionEditorView: View {
                     today: today
                 )
 
+                Section {
+                    StyleRow(symbol: iconName, color: color) { isPickingStyle = true }
+                }
+
                 if onDelete != nil {
                     Section {
                         Toggle("Active", isOn: $isActive)
@@ -126,6 +131,9 @@ struct SubscriptionEditorView: View {
             }
             .formStyle(.grouped)
             .scrollDismissesKeyboard(.interactively)
+            .sheet(isPresented: $isPickingStyle) {
+                StylePickerSheet(iconName: $iconName, colorName: $colorName)
+            }
             .navigationTitle(isEditing ? Text("Edit Subscription") : Text("New Subscription"))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
