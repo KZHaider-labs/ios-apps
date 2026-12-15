@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         # Add each new app folder name here (and a workflow in codemagic.yaml).
-        app: [Starter, HabitTracker, SubscriptionTracker]
+        app: [HabitTracker, SubscriptionTracker]
 
     steps:
       - uses: actions/checkout@v4

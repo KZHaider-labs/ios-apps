@@ -5,8 +5,9 @@ Small SwiftUI apps for iPhone and Mac, built by Claude (lead developer) with hel
 ## The constraint that shapes everything
 - The owner works on **Windows** with **no Mac, no iPhone and a budget of 0**.
 - Nothing can be compiled or run locally. **Cloud Macs are our Xcode**, and both run the same script, `scripts/ci-build.sh <AppName>`:
-  - **Codemagic** (`codemagic.yaml`): the free personal tier gives 500 macOS M2 minutes a month. Builds are started manually in the Codemagic UI to save minutes. This is the main route while GitHub Actions is locked.
-  - **GitHub Actions** (`.github/workflows/build.yml`): free for public repos. It was blocked by a GitHub account billing lock (Dec 2026, support request pending).
+  - **GitHub Actions** (`.github/workflows/build.yml`): free for public repos and runs on every push. This is the main route because Claude can watch runs and read logs with `gh run watch` and `gh run view --log-failed`, then fix failures without the owner doing anything. (It was blocked by a billing lock in Dec 2026, which has since been lifted.)
+  - **Codemagic** (`codemagic.yaml`): the backup. The free personal tier gives 500 macOS M2 minutes a month, and builds are started manually in the Codemagic UI.
+- The `<AppName>-iOS-simulator` artifact from either one goes to Appetize. Download it from GitHub with `gh run download`.
 - The repo must stay **public**.
 - iPhone apps are tried in the browser with **Appetize.io**, using the simulator build that CI uploads as an artifact.
 - Mac apps are compiled in CI to prove they build, but they can't be run until we get access to a Mac.
