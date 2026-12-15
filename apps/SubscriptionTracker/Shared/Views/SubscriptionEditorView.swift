@@ -89,7 +89,7 @@ struct SubscriptionEditorView: View {
             Form {
                 Section {
                     HStack(spacing: 12) {
-                        SubscriptionIconTile(symbol: iconName, color: color, size: 36)
+                        StyleButton(iconName: $iconName, colorName: $colorName, color: color)
                         TextField("Name", text: $name)
                             .focused($isNameFocused)
                             #if os(iOS)
@@ -110,8 +110,6 @@ struct SubscriptionEditorView: View {
                     },
                     today: today
                 )
-
-                EditorStyleSection(iconName: $iconName, colorName: $colorName, color: color)
 
                 if onDelete != nil {
                     Section {
