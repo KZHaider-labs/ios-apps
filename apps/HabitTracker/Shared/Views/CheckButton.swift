@@ -24,7 +24,12 @@ struct CheckButton: View {
         } label: {
             Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
                 .font(.title)
-                .foregroundStyle(habit.tint)
+                // Palette: first style = the tick, second = the circle. A solid white tick
+                // stays crisp on every habit color in light and dark mode (the default
+                // tick is see-through and turns black on dark backgrounds).
+                // The empty "circle" symbol has one layer, so it takes the first style.
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(isDone ? Color.white : habit.tint, habit.tint)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
